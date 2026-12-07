@@ -367,7 +367,9 @@ em { font-style: normal; }
 /* ---------- CTA ---------- */
 .cta { position: relative; overflow: hidden; color: var(--cream); padding: clamp(120px, 16vw, 220px) var(--pad); }
 .cta__bg { position: absolute; inset: -15% 0; }
-.cta__bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9, 26, 43,.55), rgba(9, 26, 43,.78)); }
+.cta__bg img { object-position: center 40%; }
+/* Navy wash: light over the dark panels (headline), deeper over the lit windows (form, fine print) */
+.cta__bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9, 26, 43,.45) 0%, rgba(9, 26, 43,.4) 35%, rgba(9, 26, 43,.8) 65%, rgba(9, 26, 43,.9) 100%); }
 .cta__inner { position: relative; max-width: 1100px; margin: 0 auto; text-align: center; }
 .cta__title { font-family: var(--display); font-weight: 500; font-size: clamp(40px, 6vw, 92px); line-height: 1.02; letter-spacing: -0.03em; margin-top: 16px; }
 .cta__form {
@@ -384,7 +386,7 @@ em { font-style: normal; }
 .cta__form .btn { background: var(--cream); color: var(--ink); border-radius: 8px; }
 .cta__form .btn::before { background: var(--accent); }
 .cta__form .btn:hover { color: var(--cream); }
-.cta__fine { margin-top: 16px; font-size: 13px; color: rgba(241, 243, 244,.6); }
+.cta__fine { margin-top: 16px; font-size: 13px; color: rgba(241, 243, 244,.8); }
 
 /* ---------- Footer ---------- */
 .footer { background: var(--dark); color: var(--cream); padding: clamp(60px, 8vw, 100px) var(--pad) 28px; overflow: hidden; }
