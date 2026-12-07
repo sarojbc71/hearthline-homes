@@ -11,6 +11,31 @@
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
+  /* ---------------- Footer wordmark: fill the container width ----------------
+     Measures the word at a reference size and scales the font-size so the
+     text spans exactly 100% of the footer's content width. */
+  function fitWordmark() {
+    const box = $(".footer__word");
+    const inner = $(".footer__word-inner");
+    if (!box || !inner) return;
+    const ref = 100;
+    box.style.fontSize = ref + "px";
+    const textW = inner.getBoundingClientRect().width;
+    const style = getComputedStyle(box);
+    const boxW = box.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    if (textW > 0) box.style.fontSize = (ref * boxW / textW).toFixed(2) + "px";
+  }
+  let fitTimer;
+  window.addEventListener("resize", () => {
+    clearTimeout(fitTimer);
+    fitTimer = setTimeout(() => {
+      fitWordmark();
+      window.ScrollTrigger && ScrollTrigger.refresh();
+    }, 120);
+  });
+  document.fonts.ready.then(fitWordmark);
+  fitWordmark();
+
   // If the CDN failed (offline), show the page without motion.
   if (!hasGSAP) {
     document.body.classList.remove("is-loading");
@@ -248,7 +273,8 @@
     const word = $(".footer__word");
     word.style.overflow = "hidden";
     word.style.paddingTop = "0.06em";
-    const chars = SplitText.create(word, { type: "chars", charsClass: "char" }).chars;
+    const chars = SplitText.create($(".footer__word-inner"), { type: "chars", charsClass: "char" }).chars;
+    fitWordmark();
     gsap.from(chars, {
       yPercent: 110, stagger: 0.045, duration: 1.4,
       scrollTrigger: { trigger: word, start: "top 95%", once: true },
