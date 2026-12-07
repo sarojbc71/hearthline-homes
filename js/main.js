@@ -456,7 +456,7 @@
         if (!reduceMotion) gsap.fromTo(form, { x: -8 }, { x: 0, duration: 0.6, ease: "elastic.out(1, 0.3)" });
         return;
       }
-      btnLabel.textContent = "Thanks — we'll be in touch ✓";
+      btnLabel.textContent = "Thanks, we'll be in touch ✓";
       if (!reduceMotion) gsap.from(btnLabel, { yPercent: 100, autoAlpha: 0, duration: 0.8 });
     });
   }
