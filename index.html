@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/styles.css?v=3" />
 </head>
 <body class="is-loading">
 
@@ -76,7 +76,7 @@
 
       <div class="hero__media">
         <div class="hero__frame">
-          <img src="assets/img/hero.jpg" alt="Modern two-storey home with large windows at dusk" class="hero__img" />
+          <div class="hero__parallax"><img src="assets/img/hero.jpg" alt="Modern two-storey home with large windows at dusk" class="hero__img" /></div>
         </div>
         <div class="hero__card glass">
           <span class="hero__card-label">Recently sold</span>
@@ -213,10 +213,10 @@
       </div>
 
       <div class="stats">
-        <div class="stat"><span class="stat__num"><span class="js-counter" data-to="640">0</span>+</span><span class="stat__label">Homes remodeled</span></div>
-        <div class="stat"><span class="stat__num"><span class="js-counter" data-to="23">0</span>%</span><span class="stat__label">Average value lift</span></div>
-        <div class="stat"><span class="stat__num"><span class="js-counter" data-to="17">0</span> days</span><span class="stat__label">Median time to contract</span></div>
-        <div class="stat"><span class="stat__num">$<span class="js-counter" data-to="410" >0</span>M</span><span class="stat__label">In sales closed</span></div>
+        <div class="stat"><span class="stat__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></span><span class="stat__num"><span class="js-counter" data-to="640">0</span>+</span><span class="stat__label">Homes remodeled</span></div>
+        <div class="stat"><span class="stat__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 7 13.5 15.5l-5-5L2 17"/><path d="M16 7h6v6"/></svg></span><span class="stat__num"><span class="js-counter" data-to="23">0</span>%</span><span class="stat__label">Average value lift</span></div>
+        <div class="stat"><span class="stat__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><span class="stat__num"><span class="js-counter" data-to="17">0</span> days</span><span class="stat__label">Median time to contract</span></div>
+        <div class="stat"><span class="stat__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg></span><span class="stat__num">$<span class="js-counter" data-to="410">0</span>M</span><span class="stat__label">In sales closed</span></div>
       </div>
     </section>
 
@@ -347,6 +347,6 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=3"></script>
 </body>
 </html>

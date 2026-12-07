@@ -180,15 +180,13 @@
     // never-ending badge spin
     gsap.to(".hero__badge-ring", { rotation: 360, repeat: -1, duration: 16, ease: "none", transformOrigin: "50% 50%" });
 
-    // scroll parallax
-    gsap.to(".hero__img", {
-      yPercent: 12, scale: 1.08, ease: "none",
-      scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true },
-    });
-    gsap.to(".hero__card", {
-      y: -80, ease: "none",
-      scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true },
-    });
+    // Scroll parallax. These must not touch the properties the intro animates
+    // (the image's scale, the card's x/y), or the first scroll snaps them back
+    // to the intro's start pose. So: the photo drifts via its wrapper, and the
+    // card via yPercent, each with explicit start values.
+    const heroScroll = { trigger: ".hero", start: "top top", end: "bottom top", scrub: true };
+    gsap.fromTo(".hero__parallax", { yPercent: 0 }, { yPercent: 8, ease: "none", scrollTrigger: heroScroll });
+    gsap.fromTo(".hero__card", { yPercent: 0 }, { yPercent: -50, ease: "none", scrollTrigger: { ...heroScroll } });
     return tl;
   }
 

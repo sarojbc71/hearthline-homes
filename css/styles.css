@@ -193,6 +193,8 @@ em { font-style: normal; }
   position: relative; height: 100%; min-height: 520px; border-radius: var(--radius-lg); overflow: hidden;
   will-change: clip-path;
 }
+/* Parallax layer is taller than the frame so the photo can drift without exposing an edge */
+.hero__parallax { position: absolute; inset: -10% 0; will-change: transform; }
 .hero__img { transform-origin: center; will-change: transform; }
 .hero__card {
   position: absolute; left: -40px; bottom: calc(clamp(40px, 6vw, 72px) + 40px);
@@ -303,11 +305,15 @@ em { font-style: normal; }
 .ba:hover .ba__knob, .ba__handle:focus-visible .ba__knob { transform: translate(-50%, -50%) scale(1.1); }
 
 .stats {
-  display: grid; grid-template-columns: repeat(4, 1fr); margin: clamp(60px, 8vw, 110px) var(--pad) 0;
-  border-top: 1px solid var(--line);
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px 24px;
+  margin: clamp(64px, 8vw, 112px) var(--pad) 0;
 }
-.stat { padding: 32px 24px 0 0; display: flex; flex-direction: column; gap: 8px; }
-.stat + .stat { padding-left: 24px; border-left: 1px solid var(--line); }
+.stat { display: flex; flex-direction: column; gap: 8px; }
+.stat__icon {
+  display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 16px;
+  border-radius: 12px; background: var(--cream); border: 1px solid var(--line); color: var(--accent);
+}
+.stat__icon svg { width: 22px; height: 22px; }
 .stat__num { font-family: var(--display); font-weight: 500; font-size: clamp(38px, 4.6vw, 68px); letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
 .stat__label { color: var(--muted); font-size: 14px; }
 
@@ -463,8 +469,6 @@ em { font-style: normal; }
   .step { flex: none; }
 
   .stats { grid-template-columns: 1fr 1fr; }
-  .stat:nth-child(3) { border-left: 0; padding-left: 0; }
-  .stat { padding-bottom: 28px; }
 }
 
 @media (max-width: 720px) {
