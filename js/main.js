@@ -136,14 +136,36 @@
 
   window.addEventListener("load", () => ScrollTrigger.refresh());
 
+  /* ---------------- Scroll lock during the intro ----------------
+     Blocks wheel, touch and keyboard scrolling instead of hiding overflow,
+     so the scrollbar never disappears and the layout width never changes. */
+  const scrollKeys = new Set(["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "]);
+  const blockScroll = (e) => {
+    if (e.type === "keydown" && !scrollKeys.has(e.key)) return;
+    e.preventDefault();
+  };
+  function lockScroll() {
+    window.addEventListener("wheel", blockScroll, { passive: false });
+    window.addEventListener("touchmove", blockScroll, { passive: false });
+    window.addEventListener("keydown", blockScroll);
+  }
+  function unlockScroll() {
+    window.removeEventListener("wheel", blockScroll);
+    window.removeEventListener("touchmove", blockScroll);
+    window.removeEventListener("keydown", blockScroll);
+  }
+
   /* ---------------- Loader ---------------- */
   function runLoader(heroTl) {
+    window.scrollTo(0, 0);
+    lockScroll();
     const countEl = $(".js-count");
     const counter = { v: 0 };
     gsap.timeline({
       onComplete() {
         $(".loader").remove();
         document.body.classList.remove("is-loading");
+        unlockScroll();
         lenis?.start();
         ScrollTrigger.refresh();
       },
