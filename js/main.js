@@ -193,7 +193,6 @@
     tl.from(".hero__frame", { clipPath: "inset(100% 0% 0% 0% round 22px)", duration: 1.6, ease: "expo.inOut" }, 0)
       .from(".hero__img", { scale: 1.4, duration: 2.2, ease: "expo.out" }, 0.3)
       .from(inners, { yPercent: 115, rotate: 2, stagger: 0.09, duration: 1.3 }, 0.35)
-      .from(".hero__eyebrow", { autoAlpha: 0, y: 16 }, 0.5)
       .from(header, { yPercent: -100, autoAlpha: 0, duration: 1 }, 0.6)
       .from([".hero__lede", ".hero__ctas"], { autoAlpha: 0, y: 30, stagger: 0.1 }, 0.8)
       .from(".hero__card", { autoAlpha: 0, x: -40, y: 20, duration: 1.2 }, 1.1)
@@ -233,12 +232,6 @@
         scrollTrigger: { trigger: el, start: "top 85%", once: true },
         onComplete: () => split.revert(),
       });
-    });
-
-    // Eyebrows
-    $$(".eyebrow").forEach((el) => {
-      if (el.closest(".hero")) return;
-      gsap.from(el, { autoAlpha: 0, x: -20, duration: 1, scrollTrigger: { trigger: el, start: "top 90%", once: true } });
     });
 
     // Statement: words light up as you scroll
